@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            padding: 35px;
+            width: 340px;
+            border-radius: 14px;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+            color: #fff;
+        }
+
+        .login-box h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+            color: #00fff0;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .login-box input::placeholder {
+            color: #ccc;
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: linear-gradient(135deg, #00fff0, #00b3ff);
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #002b36;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-box button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #00fff0;
+        }
+
+        /* Toast */
+        .toast {
+            visibility: hidden;
+            min-width: 260px;
+            text-align: center;
+            padding: 14px;
+            position: fixed;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 30px;
+            font-weight: bold;
+            color: #fff;
+            z-index: 1;
+        }
+
+        .toast.success {
+            background: linear-gradient(135deg, #00ff99, #00cc66);
+            box-shadow: 0 0 15px #00ff99;
+        }
+
+        .toast.error {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            box-shadow: 0 0 15px #ff416c;
+        }
+
+        .toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from { bottom: 10px; opacity: 0; }
+            to { bottom: 35px; opacity: 1; }
+        }
+
+        @keyframes fadeout {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <h2>LOGIN</h2>
+    <form onsubmit="validateLogin(event)">
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="submit">ENTER</button>
+    </form>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+    function validateLogin(event) {
+        event.preventDefault();
+
+        const user = document.getElementById("username").value;
+        const pass = document.getElementById("password").value;
+
+        if (user === "manas" && pass === "12345678") {
+            showToast("🔥 Login Successful!", "success");
+        } else {
+            showToast("❌ Login Failed! Check credentials", "error");
+        }
+    }
+
+    function showToast(msg, type) {
+        const toast = document.getElementById("toast");
+        toast.className = "toast show " + type;
+        toast.innerText = msg;
+
+        setTimeout(() => {
+            toast.className = "toast";
+        }, 3000);
+    }
+</script>
+
+</body>
+</html>
+
